@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Living - Product Intelligence MVP</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261202" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">UL</div>
+        <div>
+          <div class="brand-name">University Living</div>
+          <div class="brand-sub">Product Intelligence · MVP</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="side-nav" role="tablist">
+        <button class="nav-tab active" data-tab="journey">
+          <span class="nav-icon">◎</span>
+          <span>Domain &amp; Journey</span>
+        </button>
+        <button class="nav-tab" data-tab="waba">
+          <span class="nav-icon">◈</span>
+          <span>Meta WABA Engine</span>
+        </button>
+        <button class="nav-tab" data-tab="intent">
+          <span class="nav-icon">◆</span>
+          <span>Lead Intent CRM</span>
+        </button>
+        <button class="nav-tab" data-tab="roadmap">
+          <span class="nav-icon">◇</span>
+          <span>MVP vs. Production</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="nav-section-label">Data Tools</div>
+        <label class="side-action-btn" title="Upload CSV to batch-score leads">
+          <span>↑</span> Import Leads CSV
+          <input type="file" id="csvUploadInput" accept=".csv" hidden />
+        </label>
+        <a href="/api/leads/export-csv" class="side-action-btn">
+          <span>↓</span> Export Scored CSV
+        </a>
+        <div class="sim-footnote">
+          <span class="status-dot"></span>
+          <span>MVP Simulation Mode · Rule-based NLP</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-wrap">
+      <header class="context-bar">
+        <div class="context-left">
+          <span class="mvp-pill">MVP Demo</span>
+          <span id="contextBarSubtitle" class="context-sub">
+            Simulated sample inputs &amp; deterministic rule-based NLP - not connected to live WABA, web analytics, or CRM.
+          </span>
+        </div>
+        <div class="context-right">
+          <button class="btn btn-sm btn-outline" id="mobileMenuBtn">Menu</button>
+          <a href="/api/leads/export-csv" class="btn btn-sm btn-outline">Export CSV</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- ==================== TAB 1: DOMAIN & JOURNEY ==================== -->
+        <section id="tab-journey" class="tab-panel active">
+          <div class="page-head">
+            <div>
+              <h1>Study Abroad Journey &amp; Domain</h1>
+              <p>Understand the UCL London PG (Sep '27) student lifecycle and pinpoint when housing search intensity peaks.</p>
+            </div>
+          </div>
+
+          <div class="kpi-row four-col">
+            <div class="metric-card">
+              <div class="metric-label">Business Model</div>
+              <div class="metric-value">B2B2C Marketplace</div>
+              <div class="metric-foot">Free for students · Est. B2B commission (assumed 6–10%) + VAS</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Typical Housing Spend</div>
+              <div class="metric-value">$8,000 – $10,000+</div>
+              <div class="metric-foot">Annual spend; Bloomsbury Zone 1 higher (~£275–£645+/wk)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Active Search Starts</div>
+              <div class="metric-value">Offer &amp; Selection</div>
+              <div class="metric-foot">Jan–Apr (Est.) as Portico offers arrive &amp; options narrow</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Peak Booking Window</div>
+              <div class="metric-value">Deposit → CAS</div>
+              <div class="metric-foot">Apr–Jul (Est.) after tuition deposit &amp; ahead of visa prep</div>
+            </div>
+          </div>
+
+          <div class="surface-card persona-strip" id="personaBanner"></div>
+
+          <div class="surface-card">
+            <div class="card-head">
+              <div>
+                <h2>Accommodation Search &amp; Booking Urgency Curve</h2>
+                <p class="card-sub">Select any milestone to inspect student mindset, website hooks, and WABA automation plays (estimated timeline).</p>
+              </div>
+              <span class="pill pill-indigo">Urgency Index (0–100%)</span>
+            </div>
+            <div id="journeyChartContainer" class="chart-wrap"></div>
+            <div id="journeyStageGrid" class="stage-stepper"></div>
+          </div>
+
+          <div class="split-2">
+            <div class="surface-card" id="stageDetailPanel"></div>
+            <div class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2>Website Inquiry Hook Ladder</h2>
+                  <p class="card-sub">Entry source determines baseline intent before any counselor call.</p>
+                </div>
+              </div>
+              <div id="hookMatrixContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: META WABA ENGINE ==================== -->
+        <section id="tab-waba" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>Meta WABA Growth Engine</h1>
+              <p>Multi-agent WhatsApp Business API architecture (DoubleTick + AiSensy) for &lt;60s response and lifecycle nurture.</p>
+            </div>
+          </div>
+
+          <div class="surface-card flow-strip">
+            <div class="flow-step">
+              <span class="flow-num">01</span>
+              <strong>Web &amp; CTWA Hooks</strong>
+              <small>Property page, Checkout drop</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step flow-accent">
+              <span class="flow-num">02</span>
+              <strong>Meta WABA Cloud</strong>
+              <small>Approved templates · Flows</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step">
+              <span class="flow-num">03</span>
+              <strong>DoubleTick / AiSensy</strong>
+              <small>Shared inbox · Drip engine</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step">
+              <span class="flow-num">04</span>
+              <strong>CRM &amp; Scoring Sync</strong>
+              <small>2-way priority routing</small>
+            </div>
+          </div>
+
+          <div class="split-2 waba-split">
+            <div class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2>Simulated Conversation Playbooks</h2>
+                  <p class="card-sub">Illustrative message templates &amp; routing flows - not connected to live room stock or pricing.</p>
+                </div>
+              </div>
+
+              <div id="playbookSelector" class="seg-pills"></div>
+              <div id="playbookMeta" class="meta-callout"></div>
+
+              <div class="wa-device">
+                <div class="wa-topbar">
+                  <div class="wa-avatar">UL</div>
+                  <div>
+                    <div class="wa-name">University Living · Simulated</div>
+                    <div class="wa-status" id="waRoutingLabel">Multi-Agent WABA</div>
+                  </div>
+                  <div class="wa-btn-group">
+                    <button class="btn btn-xs btn-ghost-light" id="waResetBtn">Reset</button>
+                    <button class="btn btn-xs btn-primary" id="waNextBtn">Next Step</button>
+                    <button class="btn btn-xs btn-accent" id="waPlayAllBtn">Play All</button>
+                  </div>
+                </div>
+                <div class="wa-thread" id="waChatBody"></div>
+              </div>
+
+              <div class="notice-box muted-notice">
+                <strong>Target Production Compliance (Design Only - Not Live in MVP):</strong>
+                All Zoom slots, priority queues, and property cards above are <strong>simulated examples</strong>, not actual bookings or inventory holds. Production requires explicit student opt-in, Meta-approved templates outside 24h, 1-tap <code>STOP</code> suppression, and RBAC/encrypted PII. Guarantor, installment, utility, and <em>No-Visa-No-Pay</em> terms depend on each property's actual agreement.
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2>Funnel Uplift Simulator (Illustrative Model)</h2>
+                  <p class="card-sub">Editable assumptions for sensitivity testing - commission %, conversion lift, and tooling cost are not actual UL figures.</p>
+                </div>
+              </div>
+
+              <form id="upliftForm" class="clean-form">
+                <div class="form-2col">
+                  <label>Monthly Inquiries (Assumed)<input type="number" id="inMonthlyLeads" value="10000" min="500" step="500" /></label>
+                  <label>Avg Annual Booking ($) (Est.)<input type="number" id="inAvgValue" value="9500" min="3000" step="500" /></label>
+                  <label>PBSA Commission (%) (Assumed)<input type="number" id="inCommission" value="8.0" min="3" max="15" step="0.5" /></label>
+                  <label>Baseline Contact (%) (Est.)<input type="number" id="inBaseContact" value="42" min="10" max="90" /></label>
+                  <label>Baseline Conversion (%) (Est.)<input type="number" id="inBaseConv" value="3.2" min="0.5" max="15" step="0.1" /></label>
+                  <label>WABA Contact (%) (Target)<input type="number" id="inWabaContact" value="78" min="20" max="98" /></label>
+                  <label>WABA Conversion (%) (Hypothetical Target)<input type="number" id="inWabaConv" value="5.1" min="1" max="20" step="0.1" /></label>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Recalculate Illustrative Impact</button>
+              </form>
+
+              <div id="upliftResults" class="uplift-grid"></div>
+
+              <div class="mini-table-wrap">
+                <h3>DoubleTick vs. AiSensy Role Split</h3>
+                <table class="clean-table compact">
+                  <thead>
+                    <tr><th>Capability</th><th>DoubleTick (Sales Floor)</th><th>AiSensy (Lifecycle)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Multi-Agent Inbox</td><td>Mobile CRM, sticky agent routing, SLA alerts</td><td>Team seats &amp; tag-based queues</td></tr>
+                    <tr><td>Conversion Engine</td><td>1:1 counselor closing &amp; catalog cards</td><td>Milestone drips, CTWA ads, broadcasts</td></tr>
+                    <tr><td>Primary UL Stage</td><td>Offer → Deposit Paid → Checkout recovery</td><td>Early hunt → Conditional drip → Post-booking VAS</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: LEAD INTENT CRM ==================== -->
+        <section id="tab-intent" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>Lead Intent CRM</h1>
+              <p>Deterministic rule-based scoring &amp; keyword/lexicon NLP across simulated Web/App, Call, WABA &amp; CRM signals (LLM planned for production).</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-primary" id="runPotentialDemoBtn">▶ Demo: Potential → High</button>
+              <button class="btn btn-outline" id="openNewLeadBtn">+ Simulate Inquiry</button>
+            </div>
+          </div>
+
+          <div id="demoTransitionBanner" class="surface-card transition-banner" hidden></div>
+
+          <div class="kpi-row six-col" id="intentKpiGrid"></div>
+
+          <div class="notice-box soft-indigo" style="margin-bottom:16px;">
+            <strong>Initial Product Hypotheses (35 / 25 / 25 / 15 &amp; 74+ Cutoff):</strong>
+            <strong>Web/App (35)</strong> captures real-time intent before calls connect; <strong>Calls (25)</strong> &amp; <strong>WABA (25)</strong> weigh voice objections equally with async WhatsApp replies; <strong>CRM (15)</strong> anchors stage readiness. Both weights and cutoffs (<code>High ≥74</code>, <code>Medium 50–73</code>, <code>Potential 30–49</code>, <code>Low &lt;30</code>) are initial hypotheses to be calibrated against historical booking outcomes.
+          </div>
+
+          <div class="toolbar-row">
+            <div class="seg-pills" id="bucketFilters">
+              <button class="filter-chip active" data-bucket="All">All Leads</button>
+              <button class="filter-chip" data-bucket="High">High</button>
+              <button class="filter-chip" data-bucket="Medium">Medium</button>
+              <button class="filter-chip" data-bucket="Potential">Potential</button>
+              <button class="filter-chip" data-bucket="Low">Low</button>
+            </div>
+            <input type="text" class="search-input" id="leadSearchInput" placeholder="Search student, university (UCL), property, or blocker..." />
+          </div>
+
+          <div class="crm-workspace">
+            <div class="surface-card table-panel">
+              <div class="card-head" style="margin-bottom:8px;">
+                <h2>Prioritized Counselor Queue</h2>
+                <span class="muted small-text" id="leadCountLabel">0 leads</span>
+              </div>
+              <div class="table-scroll">
+                <table class="clean-table crm-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Hook &amp; Stage</th>
+                      <th>Signals</th>
+                      <th>Sentiment</th>
+                      <th>Score</th>
+                      <th>Bucket</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leadsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-card inspector-panel" id="leadInspector"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: MVP VS PRODUCTION ==================== -->
+        <section id="tab-roadmap" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>MVP Architecture &amp; Production Roadmap</h1>
+              <p>Clear separation between today's simulated rule-based MVP and Phase 1–2 live production integrations.</p>
+            </div>
+          </div>
+
+          <div class="surface-card flow-strip">
+            <div class="flow-step">
+              <span class="flow-num">MVP Input</span>
+              <strong>Simulated Multi-Channel</strong>
+              <small>Sample CSV / JSON records</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step flow-accent">
+              <span class="flow-num">MVP Engine</span>
+              <strong>Python Rule + Lexicon NLP</strong>
+              <small>35/25/25/15 weighted scoring</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step">
+              <span class="flow-num">Phase 1</span>
+              <strong>Live WABA + Webhooks + DB</strong>
+              <small>DoubleTick, Segment, PostgreSQL</small>
+            </div>
+            <div class="flow-sep">→</div>
+            <div class="flow-step">
+              <span class="flow-num">Phase 2</span>
+              <strong>ASR + LLM + XGBoost</strong>
+              <small>Calibrated on booking outcomes</small>
+            </div>
+          </div>
+
+          <div class="surface-card" id="roadmapMatrixCard"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal for adding/simulating a brand-new student lead -->
+  <div class="modal-backdrop" id="newLeadModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Simulate Multi-Channel Student Inquiry</h3>
+        <button class="btn-icon" id="closeNewLeadBtn">✕</button>
+      </div>
+      <form id="newLeadForm" class="clean-form">
+        <div class="form-2col">
+          <label>Student Name <input type="text" name="student_name" value="Rhea Sharma" required /></label>
+          <label>Target University <input type="text" name="target_university" value="UCL London" required /></label>
+          <label>Target City <input type="text" name="target_city" value="London" /></label>
+          <label>Top Property Viewed <input type="text" name="top_property" value="iQ Bloomsbury London" /></label>
+          <label>Journey Stage
+            <select name="journey_stage">
+              <option value="Tuition Deposit Paid" selected>Tuition Deposit Paid</option>
+              <option value="CAS &amp; Visa">CAS &amp; Visa</option>
+              <option value="University Selection / Offer">University Selection / Offer</option>
+              <option value="University Hunt">University Hunt</option>
+              <option value="Profile Building">Profile Building</option>
+              <option value="Pre-Departure">Pre-Departure</option>
+            </select>
+          </label>
+          <label>Offer Status
+            <select name="offer_status">
+              <option value="Unconditional + Deposit Paid" selected>Unconditional + Deposit Paid</option>
+              <option value="Unconditional Offer">Unconditional Offer</option>
+              <option value="Conditional Offer">Conditional Offer</option>
+              <option value="Applied / Shortlisting">Applied / Shortlisting</option>
+              <option value="Exploring">Exploring</option>
+            </select>
+          </label>
+          <label>Website Inquiry Hook
+            <select name="inquiry_hook">
+              <option value="property_page" selected>Specific Property Page</option>
+              <option value="booking_checkout_drop">Booking Checkout Drop</option>
+              <option value="compare_tool">Compare Tool</option>
+              <option value="city_listing_page">City Listing Page</option>
+              <option value="cost_calculator">Cost Calculator</option>
+              <option value="home_page">Home Page</option>
+            </select>
+          </label>
+          <label>Property Views <input type="number" name="property_page_views" value="4" min="0" max="20" /></label>
+          <label>Time Spent (mins) <input type="number" name="time_spent_minutes" value="14" min="0" step="0.5" /></label>
+          <label>WABA Avg Reply (mins) <input type="number" name="waba_avg_reply_mins" value="10" min="1" /></label>
+        </div>
+        <label style="margin-bottom:10px;">Call Transcript Snippet
+          <textarea name="call_transcript" rows="2">Paid my UCL deposit and need an en-suite near Bloomsbury before visa, parents are ready to book.</textarea>
+        </label>
+        <label>WhatsApp (WABA) Chat Snippet
+          <textarea name="waba_chat_log" rows="2">Can you share the installment plan and virtual tour link for iQ Bloomsbury?</textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelNewLeadBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Score &amp; Add to Queue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js?v=20261202"></script>
+</body>
+</html>
