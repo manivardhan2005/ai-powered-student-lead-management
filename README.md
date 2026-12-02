@@ -37,3 +37,15 @@ Then open **http://127.0.0.1:8000** in your browser.
 ```powershell
 python -m pytest -p no:langsmith -v
 ```
+
+## Deploy Live (Render Free Tier / Railway)
+
+This repository includes `render.yaml` and `Procfile` for one-click cloud hosting:
+1. Push this repo to GitHub (`git push -u origin main`).
+2. In **Render** (`render.com` -> New -> Web Service), connect `manivardhan2005/ai-powered-student-lead-management`.
+3. Render automatically reads `render.yaml`:
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn backend.app:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path:** `/api/health`
+4. Share the generated `https://<your-app>.onrender.com` URL in your submission email.
+

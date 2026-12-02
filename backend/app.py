@@ -27,8 +27,12 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 DATA_DIR = BASE_DIR / "data"
 SAMPLE_CSV_PATH = DATA_DIR / "university_living_leads_sample.csv"
 
-# Ensure sample CSV exists on startup
-write_sample_csv(SAMPLE_CSV_PATH)
+# Ensure sample CSV exists on startup without failing on read-only filesystems
+try:
+    if not SAMPLE_CSV_PATH.exists():
+        write_sample_csv(SAMPLE_CSV_PATH)
+except OSError:
+    pass
 
 app = FastAPI(
     title="University Living - PM Assignment MVP",
